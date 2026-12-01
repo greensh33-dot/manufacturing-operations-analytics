@@ -6,6 +6,10 @@ As CI Manager, I owned and extended two complementary Power BI dashboards. **OEE
 
 — Sean Green
 
+## Application gallery
+
+[Browse the application gallery](https://greensh33-dot.github.io/manufacturing-operations-analytics/applications.html). Each entry identifies my development role, the technology layers and the delivery milestone.
+
 ## BI architecture case study
 
 [Trace a shift record and a missing planning input](https://greensh33-dot.github.io/manufacturing-operations-analytics/schedule-trace.html). Follow the two sources into reporting, change the input condition, and check which denominator applies after recovery.
