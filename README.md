@@ -8,7 +8,7 @@ As CI Manager, I owned and extended two complementary Power BI dashboards. **OEE
 
 ## Application gallery
 
-[Browse the application gallery](https://greensh33-dot.github.io/manufacturing-operations-analytics/applications.html). Each entry identifies my development role, the technology layers and the delivery milestone.
+[Browse the application gallery](https://greensh33-dot.github.io/manufacturing-operations-analytics/applications.html). Four featured applications cover the MES API, Reliability workflows and mail delivery. Browse all 74 Access application families by discipline, with technology details and documented delivery milestones where available.
 
 ## BI architecture case study
 
