@@ -2,20 +2,24 @@
 
 **[Launch the dashboard presentation](https://greensh33-dot.github.io/manufacturing-operations-analytics/)**
 
-Explore manufacturing reporting through two Power BI projects built around a shared synthetic production scenario. As CI Manager, I owned and extended reporting that connected manufacturing plans, shop-floor production, Quality release, and workforce records. These 16 exhibits show how a decision on the floor can be traced back to the records behind it.
+As CI Manager, I owned and extended two complementary Power BI dashboards. **OEE Dashboard** provided graphical reports for Operations huddles and management meetings. **Reliability Reporting** provided numerical summaries and record-level tables for investigating the figures. The tour demonstrates both using synthetic manufacturing data.
 
 — Sean Green
 
-## Start the tour
+## Choose a dashboard
 
-Open the presentation link above in a browser. No GitHub account or Power BI installation is required. Choose either route on the home page:
+| Dashboard | What to look for |
+| --- | --- |
+| [OEE Dashboard · graphical meeting views](https://greensh33-dot.github.io/manufacturing-operations-analytics/huddles.html) | See the rated and no-rate Daily Charts, SMED actual-split and by-area comparisons, and Employee Utilization used in Operations huddles. Management and Operations also used the right-first-time (RFT) charts. |
+| [Reliability Reporting · numerical and tabular views](https://greensh33-dot.github.io/manufacturing-operations-analytics/reporting.html) | Inspect release counts, employee shift records and throughput by operation. Each table retains its own reporting population, units and dates. |
 
-- **[Follow a production order](https://greensh33-dot.github.io/manufacturing-operations-analytics/order.html)** for a five-minute walkthrough. Trace one order from its frozen plan through runtime, downtime, and release. See how its 4,543 good units contribute to the line’s daily total of 12,679.
-- **[Explore reporting families](https://greensh33-dot.github.io/manufacturing-operations-analytics/#families)** to start with a business question. Select **Enlarge exhibit** beneath a dashboard capture to read its fields and values.
+[![Rated Daily Charts showing output, shift OEE, downtime and changeovers](images/daily-rated.jpg)](https://greensh33-dot.github.io/manufacturing-operations-analytics/huddles.html)
 
-[![Power BI annual capacity view comparing forecast, available capacity, and utilization for softgels, tablets, and capsules](images/annual-capacity.jpg)](https://greensh33-dot.github.io/manufacturing-operations-analytics/capacity.html)
+*OEE Dashboard, Daily Charts. The no-rate companion view supports the same meeting discussion using output, schedule adherence and uptime for a line without a speed target.*
 
-*OEE Dashboard, annual capacity view. The capsules card shows 3.13 million units of capacity at 58% utilization in the synthetic scenario.*
+## Launch the tour
+
+Open the [live presentation](https://greensh33-dot.github.io/manufacturing-operations-analytics/) in a browser and choose either dashboard. No GitHub account or Power BI installation is required. For a five-minute example, [follow a production order](https://greensh33-dot.github.io/manufacturing-operations-analytics/order.html) from schedule to release. Select **Enlarge exhibit** beneath a capture to read its fields and values.
 
 ## Reporting families
 
