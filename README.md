@@ -6,6 +6,10 @@ As CI Manager, I owned and extended two complementary Power BI dashboards. **OEE
 
 — Sean Green
 
+## BI architecture case study
+
+[Trace a shift record and a missing planning input](https://greensh33-dot.github.io/manufacturing-operations-analytics/schedule-trace.html). Follow the two sources into reporting, change the input condition, and check which denominator applies after recovery.
+
 ## Manufacturing software case study
 
 [Replay the skipped item prompt](https://greensh33-dot.github.io/manufacturing-operations-analytics/workflow.html). See how I traced a missed operator step, directed an agent-assisted repair, and checked the result locally. The short interactive example uses synthetic records.

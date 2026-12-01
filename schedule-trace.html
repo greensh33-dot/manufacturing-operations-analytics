@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When the schedule feed goes missing | Sean Green</title>
+<meta name="description" content="Trace a production record from shift entry through SQL to schedule-adherence reporting, then inspect a synthetic feed interruption and recovery.">
+<link rel="stylesheet" href="site.css">
+<style>
+main{max-width:1060px}section{margin-bottom:2.3rem}.lineage{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);padding:0;list-style:none}.lineage li{background:#fffefa;padding:1.1rem}.lineage strong{display:block;color:var(--teal)}.case{border:1px solid var(--rule);background:#fffefa;padding:clamp(18px,4vw,36px)}.case select{font:inherit;max-width:100%;padding:.4em}.case dt{font-weight:650}.case dd{margin:0 0 .8rem}.case label{display:block;font-weight:bold}select:focus-visible{outline:3px solid var(--teal)}
+</style><script src="schedule-trace.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="bar"><a class="brand" href="index.html">Sean Green <span>/ Manufacturing analytics</span></a><nav aria-label="Main"><a href="huddles.html">OEE charts</a><a href="reporting.html">Tabular reports</a><a href="order.html">Order walkthrough</a><a href="index.html#families">Reporting families</a><a href="evidence.html">Verification</a></nav></div></header>
+
+<main id="main">
+<section class="intro"><p class="eyebrow">Manufacturing BI architecture</p>
+<h1>When the schedule feed goes missing</h1>
+<p class="lead">A shift can finish with a valid production count while its schedule is unavailable. What can Operations still report, and which comparison has to wait?</p></section>
+<section><h2>Two sources meet in the report</h2>
+<p>As CI Manager, I maintained the manufacturing reporting system that brought shop-floor records and planning workbooks into SQL. I preserved versions of schedule workbooks so analysts could compare production with the plan available to Operations at the time.</p>
+<ol class="lineage"><li><strong>Shift entry</strong>Operators recorded production against a run. Submission checks preceded the write to production tables.</li><li><strong>Planning intake</strong>A separate process collected the schedule workbook. Captured versions preserved earlier commitments.</li><li><strong>SQL comparison</strong>Both inputs had to describe the same production scope. A revised plan could answer a different question.</li><li><strong>Operations reporting</strong>The dashboard showed output and schedule adherence for the shift review.</li></ol>
+</section>
+<section class="case"><h2>Trace one shift</h2>
+<p>Synthetic example. A fictional line recorded 90 units for order Oak on day shift. The frozen plan called for 100. A later revision called for 90. Select an input condition to inspect the comparison.</p>
+<label for="scenario">Planning input</label><select id="scenario">
+<option value="original">Original plan available</option><option value="missing">Expected file missing</option><option value="recovered">Feed restored with both versions</option></select>
+<dl aria-live="polite"><dt>Recorded production</dt><dd id="actual">90 units</dd><dt>Frozen plan</dt><dd id="plan">100 units</dd><dt>Original-plan attainment</dt><dd id="result">90%</dd><dt>Decision</dt><dd id="decision">Compare 90 completed units with the 100 originally scheduled.</dd></dl>
+<noscript>With the expected file missing, actual output remains 90 and the comparison is unavailable. Recovery restores the original 90% comparison. Dividing by the revised plan would give 100%.</noscript>
+</section>
+<section><h2>The field repair</h2>
+<p>When a planning workbook changed name and format, the system reported that the schedule could not be found. I traced the alert to the changed input and updated the ingestion logic. In separate recovery work, we retrieved a captured workbook and checked its fingerprint and length. Those checks established which file we had recovered. The production comparison still depended on choosing the right version.</p>
+<p>The selector illustrates my design reasoning with fictional records. Its missing-file display and percentages are specific to this exhibit.</p>
+<p><a href="planning.html">Inspect the planning dashboard exhibits</a> · <a href="order.html">Follow an order through production and release</a></p></section></main>
+<footer>Sean Green · Manufacturing systems and business intelligence <a href="index.html">Tour home ↑</a></footer></body></html>
