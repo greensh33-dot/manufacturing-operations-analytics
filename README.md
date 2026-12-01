@@ -17,6 +17,8 @@ As CI Manager, I owned and extended two complementary Power BI dashboards. **OEE
 
 *OEE Dashboard, Daily Charts. The no-rate companion view supports the same meeting discussion using output, schedule adherence and uptime for a line without a speed target.*
 
+Each dashboard presentation opens with its Power BI Home screen and reporting families. The [Reliability Reporting navigation example](https://greensh33-dot.github.io/manufacturing-operations-analytics/reporting.html#home-screen) follows Employee Utilization from its Home entry to its detailed breakouts.
+
 ## Launch the tour
 
 Open the [live presentation](https://greensh33-dot.github.io/manufacturing-operations-analytics/) in a browser and choose either dashboard. No GitHub account or Power BI installation is required. For a five-minute example, [follow a production order](https://greensh33-dot.github.io/manufacturing-operations-analytics/order.html) from schedule to release. Select **Enlarge exhibit** beneath a capture to read its fields and values.
