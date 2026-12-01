@@ -13,15 +13,15 @@ As CI Manager, I owned and extended two complementary Power BI dashboards. **OEE
 | [OEE Dashboard · graphical meeting views](https://greensh33-dot.github.io/manufacturing-operations-analytics/huddles.html) | See the rated and no-rate Daily Charts, SMED actual-split and by-area comparisons, and Employee Utilization used in Operations huddles. Management and Operations also used the right-first-time (RFT) charts. |
 | [Reliability Reporting · numerical and tabular views](https://greensh33-dot.github.io/manufacturing-operations-analytics/reporting.html) | Inspect release counts, employee shift records and throughput by operation. Each table retains its own reporting population, units and dates. |
 
-[![Rated Daily Charts showing output, shift OEE, downtime and changeovers](images/daily-rated.jpg)](https://greensh33-dot.github.io/manufacturing-operations-analytics/huddles.html)
+Each dashboard presentation opens with its Power BI Home screen and reporting families. The [Reliability Reporting navigation example](https://greensh33-dot.github.io/manufacturing-operations-analytics/reporting.html#home-screen) follows Employee Utilization from its Home entry to its detailed breakouts.
 
 *OEE Dashboard, Daily Charts. The no-rate companion view supports the same meeting discussion using output, schedule adherence and uptime for a line without a speed target.*
 
-Each dashboard presentation opens with its Power BI Home screen and reporting families. The [Reliability Reporting navigation example](https://greensh33-dot.github.io/manufacturing-operations-analytics/reporting.html#home-screen) follows Employee Utilization from its Home entry to its detailed breakouts.
+[![Rated Daily Charts showing output, shift OEE, downtime and changeovers](images/daily-rated.jpg)](https://greensh33-dot.github.io/manufacturing-operations-analytics/huddles.html)
 
 ## Launch the tour
 
-Open the [live presentation](https://greensh33-dot.github.io/manufacturing-operations-analytics/) in a browser and choose either dashboard. No GitHub account or Power BI installation is required. For a five-minute example, [follow a production order](https://greensh33-dot.github.io/manufacturing-operations-analytics/order.html) from schedule to release. Select **Enlarge exhibit** beneath a capture to read its fields and values.
+Open the [live presentation](https://greensh33-dot.github.io/manufacturing-operations-analytics/) in a browser and choose either dashboard. No GitHub account or Power BI installation is required. For a five-minute example, [follow a production order](https://greensh33-dot.github.io/manufacturing-operations-analytics/order.html) from schedule to release. Select **Enlarge exhibit** above a capture to read its fields and values.
 
 ## Reporting families
 
