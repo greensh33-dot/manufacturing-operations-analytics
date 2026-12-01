@@ -6,6 +6,12 @@ As CI Manager, I owned and extended two complementary Power BI dashboards. **OEE
 
 — Sean Green
 
+## Manufacturing software case study
+
+[Replay the skipped item prompt](https://greensh33-dot.github.io/manufacturing-operations-analytics/workflow.html). See how I traced a missed operator step, directed an agent-assisted repair, and checked the result locally. The short interactive example uses synthetic records.
+
+For a runnable BI example, [compare historical production rates in SQL](https://github.com/greensh33-dot/historical-rate-check).
+
 ## Choose a dashboard
 
 | Dashboard | What to look for |

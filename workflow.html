@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The skipped item prompt | Sean Green</title>
+<meta name="description" content="A manufacturing software migration case and synthetic replay of the operator path Sean Green used to check a repair.">
+<link rel="stylesheet" href="site.css">
+<style>
+main{max-width:980px}section{margin-bottom:2.25rem}.replay{background:#fffefa;border:1px solid var(--rule);padding:clamp(18px,4vw,36px)}.replay label{display:block;font-weight:650}.replay select,.replay button{font:inherit;padding:.5em .8em;margin:.4em .4em .7em 0}.replay button{cursor:pointer}.replay button:disabled{cursor:default}#trace{padding-left:1.6em}#trace li{padding:.2em}#verdict{font-weight:650}button:focus-visible,select:focus-visible{outline:3px solid var(--teal)}
+</style>
+<script src="workflow-replay.js" defer></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="bar"><a class="brand" href="index.html">Sean Green <span>/ Manufacturing analytics</span></a><nav aria-label="Main"><a href="huddles.html">OEE charts</a><a href="reporting.html">Tabular reports</a><a href="order.html">Order walkthrough</a><a href="index.html#families">Reporting families</a><a href="evidence.html">Verification</a></nav></div></header>
+<main id="main">
+<section class="intro"><p class="eyebrow">Manufacturing systems modernization</p>
+<h1>The skipped item prompt</h1>
+<p class="lead">During local testing of an equipment-entry rewrite, I selected an order for an unplanned batch. The application sent me back to production details before I could identify the item being made.</p></section>
+<section><h2>What the screens left out</h2>
+<p>As CI Manager, I directed the agent-assisted migration of a shop-floor data-entry workflow. In the existing web application, the next screen depended on the run in progress and where the operator had started. Copying the fields on each page could miss that relationship.</p>
+<p>I demonstrated the skipped step and used the existing operator sequence as the acceptance criterion. After order selection, the operator had to see the item prompt with the same run and order still selected. Codex corrected the replacement workflow. We checked the sequence in local user acceptance testing.</p></section>
+<section class="replay"><h2>Replay the acceptance check</h2>
+<p>Synthetic reconstruction. The run, order and item below are fictional. Start with the observed defect, then switch to the repaired path and repeat the same operator action.</p>
+<label for="version">Workflow version</label>
+<select id="version"><option value="before">Before repair</option><option value="after">After repair</option></select>
+<ol id="trace" aria-label="Operator steps"></ol>
+<button class="btn" id="advance" type="button">Select order</button><button id="reset" type="button">Restart</button>
+<p id="verdict" role="status" aria-live="polite"></p>
+<noscript>The original path returned to details after order selection. The repaired path opened item selection for the same run and order.</noscript></section>
+<section><h2>What I accepted</h2>
+<p>The local check verified that selecting an order led to item selection before batch entry continued. The incumbent application remained the production path. Other routes, including cancellation from individual prompts, needed their own checks.</p>
+<p><strong>Interview question.</strong> If the same prompt can open from several screens, how would you decide which actions and return paths need separate acceptance tests?</p></section>
+<section class="intro"><h2>Check a historical rate in SQL</h2><p>Four synthetic production runs show how a changed standard affects reported performance. <a href="https://github.com/greensh33-dot/historical-rate-check">Inspect the query and expected results</a>.</p></section></main><footer>Sean Green · Manufacturing systems and business intelligence <a href="index.html">Tour home ↑</a></footer></body></html>
