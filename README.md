@@ -6,6 +6,10 @@ As CI Manager, I owned and extended two complementary Power BI dashboards. **OEE
 
 — Sean Green
 
+## Reliability as an Operations Management System
+
+Follow production capture, planning, quality and workforce data through SQL processing to the operating review. The case covers my technical ownership as CI Manager and the delivery status of later extensions. [Read the OMS case study](https://greensh33-dot.github.io/manufacturing-operations-analytics/reliability-oms.html)
+
 ## Application gallery
 
 [Browse the application gallery](https://greensh33-dot.github.io/manufacturing-operations-analytics/applications.html). Four featured applications cover the MES API, Reliability workflows and mail delivery. Browse all 74 Access application families by discipline, with technology details and documented delivery milestones where available.
