@@ -6,31 +6,36 @@
 <section id="slide-1" aria-labelledby="title-1">
 <header><span>Sean Green · Manufacturing AI</span><span>1 / 5</span></header>
 <h1 id="title-1">When a line misses its target</h1>
-<p>As CI Manager, I directed agent-assisted development of the Reliability Intelligence Hub (RIH). I wanted a plant team to be able to question a number, see the production records behind it and decide what to do on shift.</p><p>RIH reached functional user acceptance testing (UAT). Obsidian was my proposal for the question that follows: how would we test a possible explanation?</p>
-<nav aria-label="Slide 1 navigation"><a href="index.html">Portfolio home</a><a href="#slide-2">Next →</a></nav>
+<p>As CI Manager, I led the Reliability Intelligence Hub (RIH) through functional user acceptance testing (UAT). An Operations reviewer could trace a missed line target to the production runs behind the AI answer and decide whether the target warranted review.</p>
+<p>In local testing, 20 scenarios across 16 reporting families returned answers grounded in SQL evidence. Obsidian was my proposed next step for independently testing possible explanations for downtime.</p>
+<ul aria-label="Presentation shortcuts">
+  <li><a href="#slide-3">What did RIH demonstrate?</a></li>
+  <li><a href="#slide-4">How would I investigate downtime?</a></li>
+</ul>
+<nav aria-label="Slide 1 navigation"><a href="index.html">Portfolio home</a><a href="#slide-2">Follow the target review →</a></nav>
 </section>
 <section id="slide-2" aria-labelledby="title-2">
 <header><span>Sean Green · RIH · Operations workflow</span><span>2 / 5</span></header>
 <h2 id="title-2">Does the target warrant review?</h2>
 <ol><li><strong>Ask where the line fell short.</strong> RIH checked the user’s filters and ran an approved, parameterized SQL query.</li><li><strong>Inspect the runs.</strong> The AI explained the returned results. A reviewer could compare the assigned target with observed rates and see how much production history supported the comparison.</li><li><strong>Make the operating decision.</strong> Operations could investigate the line, flag the target for review or leave it in place.</li></ol>
-<nav aria-label="Slide 2 navigation"><a href="#slide-1">← Previous</a><a href="#slide-3">Next →</a></nav>
+<nav aria-label="Slide 2 navigation"><a href="#slide-1">← Previous</a><a href="#slide-3">See the RIH test results →</a></nav>
 </section>
 <section id="slide-3" aria-labelledby="title-3">
 <header><span>Sean Green · RIH · Delivery evidence</span><span>3 / 5</span></header>
 <h2 id="title-3">What the tests established</h2>
 <dl><dt>24 reporting families · 46 routes</dt><dd>The application catalog described the available investigation paths.</dd><dt>20 local AI scenarios · 16 families</dt><dd>Each returned an answer grounded in SQL evidence and a successful audit status. Four carried a caveat about an expected filter value. Five additional families returned successful SQL-backed results in separate checks.</dd><dt>Functional UAT</dt><dd>The initial Azure scope covered OEE, target-rate management, and order flow and work orders. Formal acceptance and enterprise rollout remained unverified.</dd></dl>
-<nav aria-label="Slide 3 navigation"><a href="#slide-2">← Previous</a><a href="#slide-4">Next →</a></nav>
+<nav aria-label="Slide 3 navigation"><a href="#slide-2">← Previous</a><a href="#slide-4">Compare downtime on two machines →</a></nav>
 </section>
 <section id="slide-4" aria-labelledby="title-4">
 <header><span>Sean Green · Obsidian · Proposed investigation</span><span>4 / 5</span></header>
 <h2 id="title-4">Which machine deserves attention?</h2>
 <p>Suppose Machine A records twice as much downtime as Machine B on the same product. What happens when we account for how often each ran it?</p><table><caption>Synthetic illustration for one product</caption><thead><tr><th>Machine</th><th>Downtime</th><th>Scheduled exposure</th><th>Lost time / exposure</th></tr></thead><tbody><tr><th>A</th><td>8 h</td><td>200 h</td><td>4%</td></tr><tr><th>B</th><td>4 h</td><td>50 h</td><td>8%</td></tr></tbody></table><p>B lost the larger share of its scheduled hours. That gives us a question to investigate. Changeover frequency or schedule mix could explain the difference.</p>
-<nav aria-label="Slide 4 navigation"><a href="#slide-3">← Previous</a><a href="#slide-5">Next →</a></nav>
+<nav aria-label="Slide 4 navigation"><a href="#slide-3">← Previous</a><a href="#slide-5">See how I would test the explanation →</a></nav>
 </section>
 <section id="slide-5" aria-labelledby="title-5">
 <header><span>Sean Green · Obsidian · What I would do next</span><span>5 / 5</span></header>
 <h2 id="title-5">Test the explanation before acting</h2>
 <p>At an AI-forward manufacturer, I would start with one product and one decision a plant leader needs to make. I would agree on the exposure measure with Operations, freeze the inputs and trace each loss from its production run to its machine and downtime record.</p><p>I would check competing explanations and test the pattern in a separate period. A second qualified practitioner would supply a hypothesis and investigation scope for an independent rerun. A finding that survived review could become a recurring operational check. Obsidian remained a proposal at IVC.</p><p class="sources">These choices align with Microsoft’s test of whether a response is grounded in its supplied context and NIST’s guidance on independent corroboration. <a href="https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators">Microsoft groundedness guidance</a> · <a href="https://airc.nist.gov/airmf-resources/playbook/map/">NIST AI RMF Playbook</a></p>
-<nav aria-label="Slide 5 navigation"><a href="#slide-4">← Previous</a><a href="reliability-oms.html#ai-investigations">Read the case study →</a></nav>
+<nav aria-label="Slide 5 navigation"><a href="#slide-4">← Previous</a><a href="reliability-oms.html#ai-investigations">Read the detailed RIH case study</a><a href="https://github.com/greensh33-dot">Return to Sean’s GitHub portfolio →</a></nav>
 </section>
 </main></body></html>
