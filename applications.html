@@ -27,12 +27,25 @@
 <section class="group" id="access"><h2>Access business applications</h2><p>I designed and wrote these 74 Microsoft Access application families across 10 disciplines. Each entry describes the workflow in the saved application. Revisions and archived copies count once per family. Selected entries also document release testing or operational use.</p>
 <h3>Selected Access and VBA work</h3>
 <nav class="directory" aria-label="Selected Access and VBA examples">
+<a href="#bud-framework">How the BUD framework supported multiple applications</a>
 <a href="#labor-import">Keeping incomplete labor records in an import</a>
 <a href="#training-migration">Designing a reusable migration exporter</a>
 <a href="#utilization-exports">Reporting utilization at four levels</a>
 <a href="#training-login">Diagnosing a training login failure</a>
 <a href="#content-import">Detecting changes in imported content</a>
 </nav>
+<section id="bud-framework" aria-labelledby="bud-title">
+<h3 id="bud-title">BUD: a shared framework for Access applications</h3>
+<p>I developed BUD (B&amp;L User Database) and wrote its system design description. A training application and an issue tracker needed different forms and business rules, but both needed to identify the user, connect to data and keep a history of selected changes. BUD supplied those shared services. Of the 74 application families in this gallery, 67 used BUD or were derived from it.</p>
+<dl>
+<dt>Startup and database connections</dt><dd>A small local configuration identified each Access front end. At startup, shared VBA established the application, user, workstation and version context and linked the front end to its data. The original deployment used MySQL. The later deployment used SQL Server.</dd>
+<dt>Identity and permissions</dt><dd>One BUD identity could have different rights in different applications. Administrators managed accounts and application assignments centrally. Each application defined what its operators and supervisors could do.</dd>
+<dt>Audit history</dt><dd>Security events and business-data changes had separate histories. An application could call a shared routine to record a field’s previous and new values together with the user, time, workstation and application version. Each application selected which changes to audit.</dd>
+<dt>Messaging and email</dt><dd>An application could address a note or email to a person or group. BUD tracked delivery for each recipient, and a separate mail gateway processed queued email so support staff could identify messages still awaiting delivery.</dd>
+<dt>Version and deployment checks</dt><dd>Version metadata and connection checks helped maintain installed front ends. The design supported revision tracking for individual forms, modules, tables and queries, giving developers a way to identify which component had changed.</dd>
+</dl>
+<p>One change I made in the <a href="#training-login">Access Gateway training login</a> shows why those distinctions mattered in support: a missing training account needed a different response from an incorrect password.</p>
+</section>
 <h3>Browse by discipline</h3>
 <nav class="directory" aria-label="Access disciplines">
 <a href="#business-administration-and-general-workflow">Business administration and general workflow (9)</a>
