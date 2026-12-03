@@ -25,6 +25,15 @@
 <dl><dt>Technology layers</dt><dd>SQL message queue, .NET desktop worker and SMTP delivery.</dd><dt>Operational desktop release</dt><dd>The desktop sender entered use and the previous form was retired. A further unattended service remained unfinished.</dd></dl></article>
 </div></section>
 <section class="group" id="access"><h2>Access business applications</h2><p>I designed and wrote these 74 Microsoft Access application families across 10 disciplines. Each entry describes the workflow in the saved application. Revisions and archived copies count once per family. Selected entries also document release testing or operational use.</p>
+<h3>Selected Access and VBA work</h3>
+<nav class="directory" aria-label="Selected Access and VBA examples">
+<a href="#labor-import">Keeping incomplete labor records in an import</a>
+<a href="#training-migration">Designing a reusable migration exporter</a>
+<a href="#utilization-exports">Reporting utilization at four levels</a>
+<a href="#training-login">Diagnosing a training login failure</a>
+<a href="#content-import">Detecting changes in imported content</a>
+</nav>
+<h3>Browse by discipline</h3>
 <nav class="directory" aria-label="Access disciplines">
 <a href="#business-administration-and-general-workflow">Business administration and general workflow (9)</a>
 <a href="#data-integration-and-enterprise-systems">Data integration and enterprise systems (6)</a>
@@ -45,12 +54,12 @@
 <article><h4>Issue Tracking</h4><p>Tracks assigned issues and related records, with reports by status, assignee and category.</p><p class="layers">Microsoft Access</p></article>
 <article><h4>Media Master</h4><p>Organizes book catalog information across sources such as Amazon, Bowker, FictionDB, Google, and Open Library.</p><p class="layers">Microsoft Access · forms · code modules · reports</p></article>
 <article><h4>Phone List</h4><p>Maintains an internal directory of phone numbers and email addresses.</p><p class="layers">Microsoft Access · saved queries · linked tables</p></article>
-<article><h4>Poetry and post importer</h4><p>Imports poetry and posts, maintains item and category records, and calculates word counts through dedicated Access forms and VBA.</p><p class="layers">Microsoft Access</p></article>
+<article id="content-import"><h4>Poetry and post importer</h4><p>I wrote this application to import and categorize content and calculate word counts. An early version used the source ID to insert missing items. A later version compared content fingerprints so an existing item could be updated when its text changed.</p><p class="layers">Microsoft Access · VBA · incremental imports</p></article>
 <article><h4>Service record manager</h4><p>Provides a switchboard, data-entry form and saved review queries for service records.</p><p class="layers">Microsoft Access</p></article>
 </div><p><a href="#access">Back to disciplines ↑</a></p></section>
 <section class="family-group" id="data-integration-and-enterprise-systems"><h3>Data integration and enterprise systems <small>(6)</small></h3><div class="gallery">
 <article><h4>Business record transfer</h4><p>Transfers and reconciles business records, including employee, department, training, and document-reference data.</p><p class="layers">Microsoft Access · forms · saved queries · linked tables · code modules · reports</p></article>
-<article><h4>Configurable data transfer</h4><p>Supports configurable data imports and transfers involving manufacturing, reliability, purchasing, forecasting, and shipping records.</p><p class="layers">Microsoft Access · saved queries · linked tables</p></article>
+<article id="labor-import"><h4>Configurable data transfer</h4><p>A labor-hours import dropped a row whenever its cost-center key was missing. I changed the import to keep the hours, assign a fallback category and preserve the source location for reconciliation.</p><p>The same application supported configurable transfers for manufacturing, purchasing, forecasting and shipping.</p><p class="layers">Microsoft Access · VBA · saved queries · linked tables</p></article>
 <article><h4>Enterprise project traceability</h4><p>Tracks project requirements, build and test status, and traceability across enterprise workstreams.</p><p class="layers">Microsoft Access · forms · saved queries · linked tables · code modules · reports</p></article>
 <article><h4>PLM Conversion</h4><p>Supports migration analysis across legacy MAPICS, Oracle and PLM data, including item master, formulas, bills of materials and quality-system data.</p><p class="layers">Microsoft Access · saved queries · linked tables</p></article>
 <article><h4>Scan Exchange</h4><p>Imports Exchange information, matches directory records to employees, and provides queries to flag training-document revision exceptions.</p><p class="layers">Microsoft Access · saved queries · linked tables</p></article>
@@ -71,12 +80,12 @@
 <article><h4>Optum Analyst</h4><p>Reviews GWMS warehouse users, employee mappings, measurements and underlying transactions through analyst forms and queries.</p><p class="layers">Microsoft Access · forms · code modules · reports</p></article>
 <article><h4>Production Employee</h4><p>Maintains production employee rosters and reports on training classes, document status, and certifications.</p><p class="layers">Microsoft Access · saved queries · linked tables</p></article>
 <article><h4>Staffing Resource Scheduling</h4><p>Maintains work-area and staffing records and provides first-shift, third-shift, and all-shift staffing reports.</p><p class="layers">Microsoft Access</p></article>
-<article><h4>Training data migrator</h4><p>Provides a dedicated set of forms for migrating legacy training data.</p><p class="layers">Microsoft Access · forms · code modules · reports</p></article>
+<article id="training-migration"><h4>Training data migrator</h4><p>I designed and wrote this utility to migrate legacy training data. I used stored queries to define which records an export should include and ordered column definitions to specify the spreadsheet layout. Different exports could use the same VBA routine.</p><p class="layers">Microsoft Access · VBA · stored queries · spreadsheet exports</p></article>
 <article><h4>Training Monitor</h4><p>Monitors employee training requirements and reconciles curriculum and employee records across training systems.</p><p class="layers">Microsoft Access · saved queries · linked tables</p></article>
 <article><p class="discipline">Training and qualification</p><h4>Training Tracking and Development System</h4><p>I developed the training system and authored a release validation report. One change corrected duplicate incomplete verification records after an interrupted session.</p><dl><dt>Technology layers</dt><dd>Access administration forms, curriculum and verification records, supervisor reports and Excel export.</dd><dt>Release testing documented</dt><dd>The system owner executed the change tests. My report recorded passing results and production readiness for the revision.</dd></dl><a href="https://github.com/greensh33-dot/greensh33-dot/blob/main/portfolio/software-quality.md">Read the software quality case</a></article>
 </div><p><a href="#access">Back to disciplines ↑</a></p></section>
 <section class="family-group" id="it-operations-and-application-administration"><h3>IT operations and application administration <small>(13)</small></h3><div class="gallery">
-<article><h4>Access Gateway</h4><p>Provides a central entry point for applications and uses employee, workstation, and application access settings.</p><p class="layers">Microsoft Access · saved queries · linked tables</p></article>
+<article id="training-login"><h4>Access Gateway</h4><p>This gateway provided a shared entry point for business applications. I changed its training login workflow to distinguish a missing training account from an incorrect password and explained the two outcomes to Helpdesk so staff could investigate the appropriate issue.</p><p class="layers">Microsoft Access · VBA · saved queries · linked tables</p></article>
 <article><h4>Access mail gateway</h4><p>Queues and sends email notifications and tracks unsent or undelivered messages.</p><p class="layers">Microsoft Access · saved queries · linked tables</p></article>
 <article><h4>Access Restart</h4><p>Restarts configured Access applications on demand or on a schedule. It closes other Access sessions and reopens files in the configured order, with an optional master-file refresh.</p><p class="layers">Microsoft Access · saved queries</p></article>
 <article><h4>Access Trust Check</h4><p>Checks whether an application folder is trusted in Microsoft Access and can register it in Trust Center, with options for subfolders and network locations.</p><p class="layers">Microsoft Access</p></article>
@@ -99,7 +108,7 @@
 <article><h4>Process Issue Log</h4><p>Records manufacturing and packaging process issues, excursions, causes, and corrective actions.</p><p class="layers">Microsoft Access · saved queries · linked tables</p></article>
 <article><h4>Production downtime tracker</h4><p>Tracks production downtime by date, line, equipment, and reason, and produces downtime reports.</p><p class="layers">Microsoft Access · saved queries · linked tables</p></article>
 <article><h4>Reliability Editor</h4><p>Edits manufacturing reliability records, including machine runs, downtime, and time codes.</p><p class="layers">Microsoft Access · saved queries · linked tables</p></article>
-<article><h4>Reliability Reporter</h4><p>Reports on manufacturing runs, batch times, downtime, and performance by date, shift, or line.</p><p class="layers">Microsoft Access · forms · saved queries · linked tables · code modules · reports</p></article>
+<article id="utilization-exports"><h4>Reliability Reporter</h4><p>I created and updated this manufacturing reporting application. I set up four Excel exports so reviewers could examine utilization over a date range across all departments, by department, by department and shift, or by employee. Each export included utilization percentage, hours and record count.</p><p>The reporting queries weighted the rollups by record count, so a group with fewer records contributed less to the aggregate.</p><p class="layers">Microsoft Access · VBA · SQL · Excel reporting</p></article>
 <article><h4>Soft Gel Tooling</h4><p>Tracks active and inactive dies, wedges, repairs and tooling retirement.</p><p class="layers">Microsoft Access</p></article>
 </div><p><a href="#access">Back to disciplines ↑</a></p></section>
 <section class="family-group" id="physical-security-and-access-control"><h3>Physical security and access control <small>(3)</small></h3><div class="gallery">
