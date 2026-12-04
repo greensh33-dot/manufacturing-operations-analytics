@@ -35,14 +35,60 @@
 <aside><p><strong>How the planner’s hunch could fail.</strong> In this hypothetical example, the suspect machines might account for the most downtime simply because they ran the product most often. Comparing downtime per operating hour could make the apparent difference disappear. If a difference persisted, I would next check whether those machines handled more changeovers or a different schedule mix.</p></aside>
 <p>I would freeze the inputs, test the explanation in a separate period, and invite a second qualified practitioner to specify a hypothesis and scope for an independent rerun. If the effect disappeared, reversed, or rested on too few comparable runs, that outcome would be worth recording. It could spare the plant an unnecessary intervention.</p>
 </section>
-<section id="reliability-analytical-alerting"><h2>Monitor findings that survive review</h2>
+<section id="discovery-and-surveillance"><h2>Discovery and surveillance modes</h2>
+<p>I proposed two connected operating modes for Obsidian:</p>
+<ol>
+  <li><strong>Discovery mode</strong> establishes or expands the baseline. It explores approved branches of the fishbone diagram and interactions among factors, tests competing explanations and examines what remains unexplained, rejects unstable patterns, and produces validated relationships and candidate registered tests.</li>
+  <li><strong>Surveillance mode</strong> applies the versioned graph and registered tests to later data. It determines whether known relationships remain stable, whether material drift has occurred, or whether a new development should be escalated into discovery.</li>
+</ol>
+<p>The operational principle is: <strong>discovery establishes what matters; surveillance determines whether it remains true.</strong> A well-supported <em>steady as it goes</em> result is a useful operational answer because it confirms that known relationships and performance remain within expected variation and that no material new pattern survived the defined evidence gates.</p>
+<p>Surveillance should distinguish:</p>
+<ul>
+  <li><strong>Outcome drift:</strong> the monitored result changed.</li>
+  <li><strong>Relationship drift:</strong> a known association weakened, strengthened, reversed, or disappeared.</li>
+  <li><strong>Population drift:</strong> the product, machine, customer, order, or operating-condition mix changed.</li>
+  <li><strong>Structural drift:</strong> graph structure, routing, family definitions, equipment, or processes changed.</li>
+  <li><strong>Data-quality drift:</strong> collection, completeness, coding, timing, or identifier behavior changed.</li>
+  <li><strong>Novel development:</strong> a new material and supported relationship appeared.</li>
+</ul>
+<p>The baseline must be versioned with the graph, definitions, family classifications, models, expected ranges, exclusions, time window, data-quality profile, registered tests, thresholds, owners, and approval state. This prevents the system from treating a changed definition or collection practice as an operational development.</p>
+<p>Most recurring surveillance should use internal SQL, graph traversal, and statistical code without AI tokens. AI should be invoked selectively:</p>
+<ul>
+  <li>No meaningful change: short status summary, approximately 1–3 times one RIH request.</li>
+  <li>Minor or explainable drift: bounded explanation, approximately 3–10 times RIH.</li>
+  <li>Material unexpected drift: bounded investigation, approximately 10–30 times RIH.</li>
+  <li>Novel unexplained development: return to discovery, approximately 30–200 times RIH; an agentic research run may be higher.</li>
+</ul>
+<p>Routine surveillance could plausibly use 80–95% fewer AI tokens than a general-purpose agentic discovery run. This is an order-of-magnitude planning estimate, not measured Obsidian telemetry. Non-model compute, storage, monitoring, networking, support, and engineering costs remain.</p>
+<p>The controlled learning loop is:</p>
+<p><em>scheduled surveillance &rarr; stable confirmation or bounded exception &rarr; novel signal escalates to discovery &rarr; human validation &rarr; approved relationship becomes a versioned surveillance test</em></p>
+<p>Obsidian does not teach itself or promote findings automatically. Full-time operational use would also require service ownership, a refresh cadence, alert routing, response expectations, baseline-change approval, observability, audit retention, and explicit separation of exploratory findings from validated operational controls.</p>
+</section>
+<section id="reliability-analytical-alerting"><h2>Reliability Analytical Alerting</h2>
 <ul>
   <li><strong>Signaling.</strong> Obsidian could move from investigating a question to watching for a condition on Operations’ behalf. Once a team validated a relationship, it could register the test, baseline, threshold, owner, and response procedure. Subsequent checks could flag a meaningful change, return an unfamiliar signal for investigation, or confirm that conditions remained stable. The proposal calls this <em>Reliability Analytical Alerting</em>.</li>
   <li><strong>Timing.</strong> The documented design specifies scheduled checks at a cadence appropriate to the decision. A near-real-time signal would be a plausible extension if the necessary records arrived quickly enough. For example, a downtime event might arrive immediately, while the changeover classification needed to interpret it might arrive at shift close. The proposal established neither a streaming implementation nor a guaranteed response time.</li>
   <li><strong>AI’s role.</strong> The design could connect approved records across orders, products, batches, equipment, schedules, downtime, quality, and maintenance. Registered tests and policy rules would determine whether a signal qualified for release. AI would explain <strong>what changed, where it was concentrated, which alternatives had been checked, and what evidence was missing</strong>. The accountable person would decide how to respond.</li>
 </ul>
-<p>The registered test would use a versioned baseline with definitions, exclusions and an expected range. Scheduled SQL and statistical checks could apply it to fresh records.</p>
-<p>Six months later, a rise in downtime might mean the relationship had strengthened, the plant was running a different mix, or operators had started coding stops differently. The owner would see what changed, where it occurred and how reliable the underlying records were. A new signal could reopen the investigation. A stable result could tell Operations that no intervention was warranted.</p>
+<p>Reliability Analytical Alerting is the operational expression of the Obsidian discovery-surveillance loop:</p>
+<p><em>RIH answers known questions &rarr; Discovery determines what relationships matter &rarr; Surveillance determines whether they remain true &rarr; Reliability Analytical Alerting communicates qualified exceptions</em></p>
+<p>Unlike a simple threshold alarm, an analytical alert should state what changed, which versioned baseline was used, where the change is concentrated in the approved graph, the magnitude and supporting exposure, which confounders or alternative explanations were tested, the data-quality state, confidence and validation status, accountable owner, recommended response, and complete lineage to the registered test and evidence path.</p>
+<p>Candidate alert classes are:</p>
+<ul>
+  <li>Outcome deviation</li>
+  <li>Relationship drift</li>
+  <li>Population or mix shift</li>
+  <li>Emerging interaction</li>
+  <li>Maintenance-condition change</li>
+  <li>Data-quality degradation</li>
+  <li>Known risk returning</li>
+  <li>Baseline stability confirmation</li>
+</ul>
+<p>The governed lifecycle is:</p>
+<p><em>discover &rarr; validate &rarr; register &rarr; surveil &rarr; alert &rarr; investigate &rarr; revalidate</em></p>
+<p>Alert release requires minimum support, exposure normalization, operational materiality, persistence, and data-quality readiness. Severity tiers, cooldown and deduplication rules, known-condition suppression, separate data-quality routing, human review for exploratory signals, and periodic stability reporting are required to control alert fatigue.</p>
+<p>AI explains the statistically qualified exception from a compact evidence packet. It does not decide independently that the condition is operationally important, promote its own discoveries, assign blame, change records, or initiate production, maintenance, quality, scheduling, or personnel actions. The registered statistical and policy layers determine whether a candidate may become an alert, and the accountable human owner determines the response.</p>
+<p>The proposed proof of concept would include sample quiet-status reporting and sample Reliability analytical alerts, plus evaluation of clarity, evidence sufficiency, severity, routing, suppression behavior, likely alert fatigue, and token cost. Routine alert generation should remain near the low end of recurring token use because it explains an already-qualified exception rather than repeating the full discovery analysis.</p>
 </section>
 <section><h2>What another operations team could use</h2>
 <p>The method would start with that team’s own decisions, records and permissions. For example, if a service queue slowed down, staff could test whether a handoff had changed or whether more complex requests were arriving. They would define a fair comparison, inspect the cases behind it and decide whether a recurring check would help someone act.</p>
