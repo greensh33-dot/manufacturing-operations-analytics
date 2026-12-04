@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obsidian: investigating operational hypotheses | Sean Green</title>
+<meta name="description" content="Sean Green's proposed method for discovering operational patterns, testing practitioner hypotheses, and monitoring findings that survive independent review.">
+<link rel="stylesheet" href="site.css">
+<style>
+.intro{max-width:860px}.intro h1{margin-bottom:.2em}.question{font-family:Georgia,serif;font-size:1.35rem;color:var(--teal)}.notes{max-width:76ch}.notes section{padding:1rem 0;border-top:1px solid var(--rule)}.notes h2{margin-top:.4em}.notes aside{margin:1rem 0}.notes aside p:last-child{margin-bottom:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="index.html">Sean Green <span>/ Manufacturing systems</span></a><nav aria-label="Related work"><a href="manufacturing-ai.html">My AI Journey</a><a href="reliability-oms.html#ai-investigations">RIH case study</a></nav></div></header>
+<main id="main">
+<div class="intro"><p class="eyebrow">Manufacturing AI proposal</p>
+<h1>Obsidian</h1>
+<p class="question">What would convince Operations that a suspected cause was real? How would they know if it stopped being true?</p>
+<p>I proposed Obsidian at IVC after directing the Reliability Intelligence Hub (RIH) through functional user acceptance testing. RIH let Operations ask an established question and inspect the production records behind the answer. With Obsidian, I wanted a practitioner to be able to bring a hunch, challenge an explanation, or investigate an unexpected pattern across several kinds of records. Obsidian remained a proposal. It did not reach a completed pilot or deployment.</p></div>
+<div class="notes">
+<section><h2>Two ways to start an investigation</h2>
+<p><strong>Discover a pattern.</strong> Suppose changeover losses rose on a line. An investigator could start with the affected runs and follow approved links to orders, batches, equipment and downtime events. Following those links in either direction could reveal a concentration worth investigating, even when nobody had thought to ask about that combination beforehand.</p>
+<p><strong>Test a practitioner’s hypothesis.</strong> A planner might already suspect that a particular product family loses more time on a particular machine family. I would ask what observation would change the planner’s mind. Together we would define the product and machine groups, the comparison period, which events counted, and how much operating history would make the comparison meaningful.</p>
+</section>
+<section><h2>Give each explanation an evidence trail</h2>
+<p>I proposed a fishbone diagram in which each branch could be inspected. For a suspected product effect, a reviewer could follow a batch to the run, the machine and its recorded downtime. A branch for schedule mix would lead to different evidence. Each link would identify its source and whether the relationship was recorded or inferred. AI could summarize those paths and suggest alternatives. A qualified practitioner would decide what conclusion the evidence justified.</p>
+<aside><p><strong>How the planner’s hunch could fail.</strong> In this hypothetical example, the suspect machines might account for the most downtime simply because they ran the product most often. Comparing downtime per operating hour could make the apparent difference disappear. If a difference persisted, I would next check whether those machines handled more changeovers or a different schedule mix.</p></aside>
+<p>I would freeze the inputs, test the explanation in a separate period, and invite a second qualified practitioner to specify a hypothesis and scope for an independent rerun. If the effect disappeared, reversed, or rested on too few comparable runs, that outcome would be worth recording. It could spare the plant an unnecessary intervention.</p>
+</section>
+<section><h2>Monitor findings that survive review</h2>
+<p>A finding that held up could become a registered test. Its owner would approve a versioned baseline recording the definitions, exclusions, expected range and threshold for review. Scheduled SQL and statistical checks could then apply the same test to fresh records. AI could explain an exception using the relevant evidence.</p>
+<p>Six months later, a rise in downtime might mean the relationship had strengthened, the plant was running a different mix, or operators had started coding stops differently. The owner would see what changed, where it occurred and how reliable the underlying records were. A new signal could reopen the investigation. A stable result could tell Operations that no intervention was warranted.</p>
+</section>
+<section><h2>What another operations team could use</h2>
+<p>The method would start with that team’s own decisions, records and permissions. For example, if a service queue slowed down, staff could test whether a handoff had changed or whether more complex requests were arriving. They would define a fair comparison, inspect the cases behind it and decide whether a recurring check would help someone act.</p>
+<p>My proposed first step was a bounded investigation on an approved, read-only snapshot. Access limits would apply throughout the evidence trail. Before investing in a recurring service, I would want to see a practitioner reproduce a useful finding and an operating owner identify the decision it would support.</p>
+</section></div>
+</main><footer>Sean Green · Manufacturing AI <a href="manufacturing-ai.html">Return to My AI Journey</a></footer>
+</body></html>
