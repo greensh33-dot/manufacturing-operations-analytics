@@ -31,12 +31,18 @@
 <header><span>Sean Green · Obsidian · Proposed investigation</span><span>4 / 5</span></header>
 <h2 id="title-4">Which machine deserves attention?</h2>
 <p>Suppose Machine A records twice as much downtime as Machine B on the same product. What happens when we account for how often each ran it?</p><table><caption>Synthetic illustration for one product</caption><thead><tr><th>Machine</th><th>Downtime</th><th>Scheduled exposure</th><th>Lost time / exposure</th></tr></thead><tbody><tr><th>A</th><td>8 h</td><td>200 h</td><td>4%</td></tr><tr><th>B</th><td>4 h</td><td>50 h</td><td>8%</td></tr></tbody></table><p>B lost the larger share of its scheduled hours. That gives us a question to investigate. Changeover frequency or schedule mix could explain the difference.</p>
-<nav aria-label="Slide 4 navigation"><a href="#slide-3">← Previous</a><a href="#slide-5">See how I would test the explanation →</a></nav>
+<nav aria-label="Slide 4 navigation"><a href="#slide-3">← Previous</a><a href="#slide-5">From hypothesis testing to monitoring →</a></nav>
 </section>
 <section id="slide-5" aria-labelledby="title-5">
 <header><span>Sean Green · Obsidian · What I would do next</span><span>5 / 5</span></header>
-<h2 id="title-5">Test the explanation before acting</h2>
-<p>At an AI-forward manufacturer, I would start with one product and one decision a plant leader needs to make. I would agree on the exposure measure with Operations, freeze the inputs and trace each loss from its production run to its machine and downtime record.</p><p>I would check competing explanations and test the pattern in a separate period. A second qualified practitioner would supply a hypothesis and investigation scope for an independent rerun. A finding that survived review could become a recurring operational check. Obsidian remained a proposal at IVC.</p><p class="sources">These choices align with Microsoft’s test of whether a response is grounded in its supplied context and NIST’s guidance on independent corroboration. <a href="https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators">Microsoft groundedness guidance</a> · <a href="https://airc.nist.gov/airmf-resources/playbook/map/">NIST AI RMF Playbook</a></p>
-<nav aria-label="Slide 5 navigation"><a href="#slide-4">← Previous</a><a href="reliability-oms.html#ai-investigations">Read the detailed RIH case study</a><a href="https://github.com/greensh33-dot">Return to Sean’s GitHub portfolio →</a></nav>
+<h2 id="title-5">What should Operations watch for?</h2>
+<p>Obsidian was a proposal at IVC. I would freeze the inputs, test a practitioner’s hypothesis against competing explanations in a separate period, and ask a second practitioner to rerun the investigation independently.</p>
+<ul>
+  <li><strong>Signaling.</strong> Once Operations validated a finding, an owner could register the baseline, test and threshold. Later checks could confirm stability, flag a meaningful change or reopen the investigation.</li>
+  <li><strong>Timing.</strong> I proposed scheduled checks. Near-real-time signaling would depend on how quickly the evidence arrived. A stop might be logged immediately while its changeover classification arrived at shift close.</li>
+  <li><strong>AI’s role.</strong> Approved tests and rules would determine when to alert. AI would explain the signal using linked production, schedule, quality or maintenance records and identify missing evidence. The responsible person would decide how to respond.</li>
+</ul>
+<p class="sources">These choices align with Microsoft’s test of whether a response is grounded in its supplied context and NIST’s guidance on independent corroboration. <a href="https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators">Microsoft groundedness guidance</a> · <a href="https://airc.nist.gov/airmf-resources/playbook/map/">NIST AI RMF Playbook</a></p>
+<nav aria-label="Slide 5 navigation"><a href="#slide-4">← Previous</a><a href="obsidian.html">Read the full Obsidian proposal</a> <a href="reliability-oms.html#ai-investigations">RIH case study</a><a href="https://github.com/greensh33-dot">Return to Sean’s GitHub portfolio →</a></nav>
 </section>
 </main></body></html>
